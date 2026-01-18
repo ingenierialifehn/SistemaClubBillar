@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Botones Únicos</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/fontawesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .mesa-test {
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        .btn-mesa {
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-iniciar {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        .btn-iniciar:hover {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="test-container">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-bug me-2"></i>
+                Test de Botones Únicos
+            </h1>
+            
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Instrucciones</h5>
+                <p>Esta página simula una mesa disponible. Verifica que solo aparezca UN botón "Iniciar".</p>
+            </div>
+            
+            <div class="mesa-test">
+                <h5>Mesa de Prueba</h5>
+                <p>Estado: <span class="badge bg-success">Disponible</span></p>
+                
+                <!-- Este es el botón que debería aparecer -->
+                <button type="button" class="btn btn-mesa btn-iniciar w-100" data-mesa-id="999">
+                    <i class="fas fa-play me-2"></i>Iniciar
+                </button>
+            </div>
+            
+            <div class="mt-4">
+                <h5>Controles de Prueba</h5>
+                <button id="simulate-polling" class="btn btn-primary">
+                    <i class="fas fa-sync"></i> Simular Polling
+                </button>
+                <button id="check-buttons" class="btn btn-info ms-2">
+                    <i class="fas fa-search"></i> Verificar Botones
+                </button>
+            </div>
+            
+            <div id="results" class="mt-4"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/realtime-updates.js"></script>
+    
+    <script>
+        function checkButtons() {
+            const iniciarButtons = document.querySelectorAll('.btn-iniciar');
+            const results = document.getElementById('results');
+            
+            if (iniciarButtons.length === 1) {
+                results.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>¡Correcto!</strong> Solo hay ${iniciarButtons.length} botón(es) "Iniciar".
+                    </div>
+                `;
+            } else {
+                results.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>¡Error!</strong> Hay ${iniciarButtons.length} botón(es) "Iniciar". Debería haber solo 1.
+                    </div>
+                `;
+            }
+        }
+        
+        function simulatePolling() {
+            const results = document.getElementById('results');
+            results.innerHTML = `
+                <div class="alert alert-info">
+                    <i class="fas fa-sync-alt fa-spin me-2"></i>
+                    Simulando polling... (El sistema de tiempo real no debería crear botones duplicados)
+                </div>
+            `;
+            
+            // Simular datos de polling
+            const mockData = {
+                success: true,
+                timestamp: Date.now(),
+                mesas: [{
+                    id: 999,
+                    numero_mesa: "Mesa de Prueba",
+                    estado_actual: "Disponible",
+                    reserva_id: null
+                }]
+            };
+            
+            // Simular procesamiento de datos
+            setTimeout(() => {
+                if (window.billarRealtime) {
+                    window.billarRealtime.processUpdate(mockData);
+                }
+                checkButtons();
+            }, 1000);
+        }
+        
+        // Event listeners
+        document.getElementById('check-buttons').addEventListener('click', checkButtons);
+        document.getElementById('simulate-polling').addEventListener('click', simulatePolling);
+        
+        // Verificar botones al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(checkButtons, 1000);
+        });
+    </script>
+</body>
+</html>

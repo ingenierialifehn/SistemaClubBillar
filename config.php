@@ -1,7 +1,7 @@
 <?php
 ob_start();
-ini_set('date.timezone', 'America/Bogota');
-date_default_timezone_set('America/Bogota');
+ini_set('date.timezone', 'America/Tegucigalpa');
+date_default_timezone_set('America/Tegucigalpa');
 session_start();
 
 require_once('initialize.php');

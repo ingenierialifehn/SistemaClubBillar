@@ -44,7 +44,7 @@ class Login extends DBConnection {
 	function login_customer(){
 		extract($_POST);
 		$stmt = $this->conn->prepare("SELECT * from customer_list where email = ? and `password` = ? ");
-		$password = md5($password);
+		$password = $password;
 		$stmt->bind_param('ss',$email,$password);
 		$stmt->execute();
 		$result = $stmt->get_result();

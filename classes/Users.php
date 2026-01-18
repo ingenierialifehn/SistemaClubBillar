@@ -11,16 +11,22 @@ Class Users extends DBConnection {
 		parent::__destruct();
 	}
 	public function save_users(){
-		if(empty($_POST['password']))
+		if(empty($_POST['password']) && !empty($_POST['id']))
 			unset($_POST['password']);
-		else
-		$_POST['password'] = md5($_POST['password']);
+		else{
+			if(empty($_POST['password'])) $_POST['password'] = '';
+			$_POST['password'] = md5($_POST['password']);
+		}
+		if(isset($_POST['permissions']) && is_array($_POST['permissions'])){
+			$_POST['permissions'] = implode(',', $_POST['permissions']);
+		}
 		extract($_POST);
 		$data = '';
 		foreach($_POST as $k => $v){
 			if(!in_array($k,array('id'))){
 				if(!empty($data)) $data .=" , ";
-				$data .= " {$k} = '{$v}' ";
+				$v = $this->conn->real_escape_string($v);
+				$data .= " `{$k}` = '{$v}' ";
 			}
 		}
 		if(empty($id)){

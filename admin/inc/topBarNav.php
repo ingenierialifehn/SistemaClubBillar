@@ -13,62 +13,46 @@
   }
 </style>
 <!-- Navbar -->
-<nav class="main-header navbar navbar-expand navbar-light shadow text-sm">
+<nav class="main-header navbar navbar-expand navbar-light bg-white shadow-sm border-b border-gray-200">
   <!-- Left navbar links -->
   <ul class="navbar-nav">
     <li class="nav-item">
-      <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      <a class="nav-link text-gray-600 hover:text-billiard-green transition-colors duration-200" data-widget="pushmenu" href="#" role="button">
+        <i class="fas fa-bars text-lg"></i>
+      </a>
     </li>
     <li class="nav-item d-none d-sm-inline-block">
-      <a href="<?php echo base_url ?>" class="nav-link"><?php echo (!isMobileDevice()) ? $_settings->info('name') : $_settings->info('short_name'); ?> - Acceso Administrativo</a>
+      <a href="<?php echo base_url ?>" class="nav-link text-gray-700 font-medium hover:text-billiard-green transition-colors duration-200">
+        <?php echo (!isMobileDevice()) ? $_settings->info('name') : $_settings->info('short_name'); ?> - Acceso Administrativo
+      </a>
     </li>
   </ul>
+  
   <!-- Right navbar links -->
   <ul class="navbar-nav ml-auto">
-    <!-- Navbar Search -->
-    <!-- <li class="nav-item">
-            <a class="nav-link" data-widget="navbar-search" href="#" role="button">
-            <i class="fas fa-search"></i>
-            </a>
-            <div class="navbar-search-block">
-              <form class="form-inline">
-                <div class="input-group input-group-sm">
-                  <input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
-                  <div class="input-group-append">
-                    <button class="btn btn-navbar" type="submit">
-                    <i class="fas fa-search"></i>
-                    </button>
-                    <button class="btn btn-navbar" type="button" data-widget="navbar-search">
-                    <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </li> -->
-    <!-- Messages Dropdown Menu -->
+    <!-- User Dropdown Menu -->
     <li class="nav-item">
-      <div class="btn-group nav-link">
-        <button type="button" class="btn btn-rounded badge badge-light dropdown-toggle dropdown-icon" data-toggle="dropdown">
-          <span><img src="<?php echo validate_image($_settings->userdata('avatar')) ?>" class="img-circle elevation-2 user-img" alt="User Image"></span>
-          <span class="ml-3"><?php echo ucwords($_settings->userdata('firstname') . ' ' . $_settings->userdata('lastname')) ?></span>
+      <div class="dropdown">
+        <button type="button" class="btn btn-light dropdown-toggle d-flex align-items-center px-3 py-2 rounded-lg border border-gray-200 hover:border-billiard-green hover:shadow-md transition-all duration-200" data-toggle="dropdown">
+          <i class="fas fa-user-circle mr-2 text-lg text-gray-500"></i>
+          <span class="font-medium text-gray-700">
+            <?php echo ucwords($_settings->userdata('firstname') . ' ' . $_settings->userdata('lastname')) ?>
+          </span>
           <span class="sr-only">Toggle Dropdown</span>
         </button>
-        <div class="dropdown-menu" role="menu">
-          <a class="dropdown-item" href="<?php echo base_url . 'admin/?page=user' ?>"><span class="fa fa-user"></span> Mi Cuenta</a>
-          <div class="dropdown-divider"></div>
-          <a class="dropdown-item" href="<?php echo base_url . '/classes/Login.php?f=logout' ?>"><span class="fas fa-sign-out-alt"></span> Cerrar Sesión</a>
+        <div class="dropdown-menu dropdown-menu-right shadow-lg border-0 mt-2" style="min-width: 200px;">
+          <a class="dropdown-item px-4 py-3 hover:bg-gray-50 transition-colors duration-200" href="<?php echo base_url . 'admin/?page=user' ?>">
+            <i class="fas fa-user text-billiard-green mr-3"></i>
+            <span class="text-gray-700">Mi Cuenta</span>
+          </a>
+          <div class="dropdown-divider border-gray-200"></div>
+          <a class="dropdown-item px-4 py-3 hover:bg-red-50 transition-colors duration-200" href="<?php echo base_url . '/classes/Login.php?f=logout' ?>">
+            <i class="fas fa-sign-out-alt text-red-500 mr-3"></i>
+            <span class="text-red-600 font-medium">Cerrar Sesión</span>
+          </a>
         </div>
       </div>
     </li>
-    <li class="nav-item">
-
-    </li>
-    <!--  <li class="nav-item">
-            <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button">
-            <i class="fas fa-th-large"></i>
-            </a>
-          </li> -->
   </ul>
 </nav>
 <!-- /.navbar -->

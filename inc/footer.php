@@ -61,7 +61,7 @@
 <!-- Footer-->
 <footer class="main-footer text-sm">
   <div class="float-right d-none d-sm-inline-block">
-    Para más desarrollos <b><a href="https://www.configuroweb.com/46-aplicaciones-gratuitas-en-php-python-y-javascript/#Aplicaciones-gratuitas-en-PHP,-Python-y-Javascript" target="blank">ConfiguroWeb</a></b>
+   Desarrolado por:  <b><a href="https://www.facebook.com/nandohn2021" target="blank">Ing. Fernando Cáceres</a></b>
   </div>
 </footer>
 

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Sistema de Tiempo Real</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/fontawesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .status-card {
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        .log-container {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="test-container">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-flask me-2"></i>
+                Test del Sistema de Tiempo Real
+            </h1>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="status-card">
+                        <h5><i class="fas fa-info-circle me-2"></i>Estado del Sistema</h5>
+                        <p><strong>Polling:</strong> <span id="polling-status">Iniciando...</span></p>
+                        <p><strong>Última actualización:</strong> <span id="last-update-test">Nunca</span></p>
+                        <p><strong>Errores:</strong> <span id="error-count">0</span></p>
+                        <p><strong>Reintentos:</strong> <span id="retry-count">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="status-card">
+                        <h5><i class="fas fa-cogs me-2"></i>Controles</h5>
+                        <button id="start-polling" class="btn btn-success btn-sm me-2">
+                            <i class="fas fa-play"></i> Iniciar
+                        </button>
+                        <button id="stop-polling" class="btn btn-danger btn-sm me-2">
+                            <i class="fas fa-stop"></i> Detener
+                        </button>
+                        <button id="force-update" class="btn btn-warning btn-sm">
+                            <i class="fas fa-sync"></i> Forzar
+                        </button>
+                        <br><br>
+                        <label>Intervalo (ms):</label>
+                        <input type="number" id="interval-input" value="3000" class="form-control form-control-sm">
+                        <button id="change-interval" class="btn btn-primary btn-sm mt-2">
+                            <i class="fas fa-edit"></i> Cambiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h5><i class="fas fa-list me-2"></i>Log de Actividad</h5>
+                    <div id="log-container" class="log-container"></div>
+                    <button id="clear-log" class="btn btn-secondary btn-sm mt-2">
+                        <i class="fas fa-trash"></i> Limpiar Log
+                    </button>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h5><i class="fas fa-database me-2"></i>Datos de la API</h5>
+                    <pre id="api-data" class="bg-light p-3 rounded" style="max-height: 200px; overflow-y: auto;">Esperando datos...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/realtime-updates.js"></script>
+    
+    <script>
+        let logContainer = document.getElementById('log-container');
+        let errorCount = 0;
+        let retryCount = 0;
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `mb-1 text-${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'dark'}`;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function updateStatus() {
+            document.getElementById('polling-status').textContent = 
+                window.billarRealtime?.isPolling ? 'Activo' : 'Detenido';
+            document.getElementById('error-count').textContent = errorCount;
+            document.getElementById('retry-count').textContent = retryCount;
+        }
+        
+        // Interceptar métodos de la clase para logging
+        const originalProcessUpdate = BillarRealtimeUpdates.prototype.processUpdate;
+        BillarRealtimeUpdates.prototype.processUpdate = function(data) {
+            log('Datos recibidos de la API', 'success');
+            document.getElementById('last-update-test').textContent = new Date().toLocaleTimeString();
+            document.getElementById('api-data').textContent = JSON.stringify(data, null, 2);
+            return originalProcessUpdate.call(this, data);
+        };
+        
+        const originalHandlePollingError = BillarRealtimeUpdates.prototype.handlePollingError;
+        BillarRealtimeUpdates.prototype.handlePollingError = function() {
+            errorCount++;
+            retryCount++;
+            log(`Error en polling (intento ${retryCount})`, 'error');
+            updateStatus();
+            return originalHandlePollingError.call(this);
+        };
+        
+        // Event listeners
+        document.getElementById('start-polling').addEventListener('click', () => {
+            if (window.billarRealtime) {
+                window.billarRealtime.startPolling();
+                log('Polling iniciado manualmente', 'success');
+                updateStatus();
+            }
+        });
+        
+        document.getElementById('stop-polling').addEventListener('click', () => {
+            if (window.billarRealtime) {
+                window.billarRealtime.stopPolling();
+                log('Polling detenido manualmente', 'info');
+                updateStatus();
+            }
+        });
+        
+        document.getElementById('force-update').addEventListener('click', () => {
+            if (window.billarRealtime) {
+                window.billarRealtime.forceUpdate();
+                log('Actualización forzada', 'info');
+            }
+        });
+        
+        document.getElementById('change-interval').addEventListener('click', () => {
+            const interval = parseInt(document.getElementById('interval-input').value);
+            if (window.billarRealtime && interval > 0) {
+                window.billarRealtime.setPollingInterval(interval);
+                log(`Intervalo cambiado a ${interval}ms`, 'info');
+            }
+        });
+        
+        document.getElementById('clear-log').addEventListener('click', () => {
+            logContainer.innerHTML = '';
+            errorCount = 0;
+            retryCount = 0;
+            updateStatus();
+        });
+        
+        // Actualizar estado cada segundo
+        setInterval(updateStatus, 1000);
+        
+        // Log inicial
+        log('Sistema de test iniciado', 'info');
+        log('Esperando inicialización del sistema de tiempo real...', 'info');
+    </script>
+</body>
+</html>

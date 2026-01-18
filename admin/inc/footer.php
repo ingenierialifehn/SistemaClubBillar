@@ -55,9 +55,9 @@
     }
   })
 </script>
-<footer class="main-footer text-sm">
+<footer class="main-footer text-sm <?php echo $page == 'marcador/broadcast' ? 'bg-transparent border-0 text-white fixed-bottom text-right' : '' ?>">
   <div class="float-right d-none d-sm-inline-block">
-    Para más desarrollos <b><a href="https://www.configuroweb.com/46-aplicaciones-gratuitas-en-php-python-y-javascript/#Aplicaciones-gratuitas-en-PHP,-Python-y-Javascript" target="blank">ConfiguroWeb</a></b>
+    Desarrollado por: <b><a href="https://www.facebook.com/nandohn2021" target="blank" class="<?php echo $page == 'marcador/broadcast' ? 'text-green-400' : '' ?>">Ing. Fernando Cáceres</a></b>
   </div>
 </footer>
 </div>

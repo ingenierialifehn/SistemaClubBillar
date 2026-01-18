@@ -1,4 +1,5 @@
 <?php
+require_once('../../config.php');
 if (isset($_GET['id'])) {
 	$user = $conn->query("SELECT * FROM users where id ='{$_GET['id']}' ");
 	foreach ($user->fetch_array() as $k => $v) {
@@ -6,91 +7,105 @@ if (isset($_GET['id'])) {
 	}
 }
 ?>
-<?php if ($_settings->chk_flashdata('success')) : ?>
+<?php if (isset($_settings) && $_settings->chk_flashdata('success')) : ?>
 	<script>
 		alert_toast("<?php echo $_settings->flashdata('success') ?>", 'success')
 	</script>
 <?php endif; ?>
-<div class="card card-outline rounded-0 card-indigo">
-	<div class="card-body">
-		<div class="container-fluid">
-			<div id="msg"></div>
-			<form action="" id="manage-user">
-				<input type="hidden" name="id" value="<?= isset($meta['id']) ? $meta['id'] : '' ?>">
-				<div class="form-group">
-					<label for="name">Nombre</label>
-					<input type="text" name="firstname" id="firstname" class="form-control" value="<?php echo isset($meta['firstname']) ? $meta['firstname'] : '' ?>" required>
-				</div>
-				<div class="form-group">
-					<label for="name">Segundo Nombre</label>
-					<input type="text" name="middlename" id="middlename" class="form-control" value="<?php echo isset($meta['middlename']) ? $meta['middlename'] : '' ?>">
-				</div>
-				<div class="form-group">
-					<label for="name">Apellido</label>
-					<input type="text" name="lastname" id="lastname" class="form-control" value="<?php echo isset($meta['lastname']) ? $meta['lastname'] : '' ?>" required>
-				</div>
-				<div class="form-group">
-					<label for="username">Usuario</label>
-					<input type="text" name="username" id="username" class="form-control" value="<?php echo isset($meta['username']) ? $meta['username'] : '' ?>" required autocomplete="off">
-				</div>
-				<div class="form-group">
-					<label for="password"><?= isset($meta['id']) ? "New" : "" ?> Contraseña</label>
-					<input type="password" name="password" id="password" class="form-control" value="" autocomplete="off">
-					<?php if (isset($meta['id'])) : ?>
-						<small><i>Deja en blanco este campo si no deseas cambiar la contraseña.</i></small>
-					<?php endif; ?>
-				</div>
-				<div class="form-group">
-					<label for="type" class="control-label">Tipo</label>
-					<select name="type" id="type" class="form-control form-control-sm rounded-0" required>
-						<option value="1" <?php echo isset($meta['type']) && $meta['type'] == 1 ? 'selected' : '' ?>>Administrador</option>
-						<option value="2" <?php echo isset($meta['type']) && $meta['type'] == 2 ? 'selected' : '' ?>>Mesero</option>
-						<option value="3" <?php echo isset($meta['type']) && $meta['type'] == 3 ? 'selected' : '' ?>>Cocina</option>
-					</select>
-				</div>
-				<div class="form-group">
-					<label for="" class="control-label">Avatar</label>
-					<div class="custom-file">
-						<input type="file" class="custom-file-input rounded-circle" id="customFile" name="img" onchange="displayImg(this,$(this))" accept="image/png, image/jpeg">
-						<label class="custom-file-label" for="customFile">Examinar</label>
-					</div>
-				</div>
-				<div class="form-group d-flex justify-content-center">
-					<img src="<?php echo validate_image(isset($meta['avatar']) ? $meta['avatar'] : '') ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
-				</div>
-			</form>
-		</div>
-	</div>
-	<div class="card-footer">
-		<div class="col-md-12">
-			<div class="row">
-				<button class="btn btn-sm btn-primary rounded-0 mr-3" form="manage-user">Guardar Información de Usuario</button>
-				<a href="./?page=user/list" class="btn btn-sm btn-default border rounded-0" form="manage-user"><i class="fa fa-angle-left"></i> Cancelar</a>
+<style>
+ .form-field { margin-bottom: 1rem; }
+ .form-label { display:block; font-weight:600; color:#374151; margin-bottom:.35rem; font-size:.9rem; }
+ .form-input, .form-select { width:100%; padding:.7rem 1rem; border:2px solid #e5e7eb; border-radius:10px; font-size:.95rem; transition: all .2s ease; background:#fff; }
+ .form-input:focus, .form-select:focus { outline:none; border-color:#0d5016; box-shadow:0 0 0 3px rgba(13,80,22,.12); }
+ .form-container { background: linear-gradient(135deg,#f8fafc,#f1f5f9); border:1px solid #e2e8f0; border-radius:14px; padding:1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+ .header { text-align:center; margin-bottom: .5rem; }
+ .title { font-size:1.25rem; font-weight:800; color:#0d5016; }
+ .btn-primary { background: linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; border-radius:10px; padding:.6rem 1rem; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; }
+ .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(16,185,129,.3); }
+ .btn-secondary { background: #fff; border:2px solid #e5e7eb; border-radius:10px; padding:.6rem 1rem; font-weight:600; color:#374151; }
+ .btn-secondary:hover { background:#f9fafb; }
+ img#cimg { height: 15vh; width: 15vh; object-fit: cover; border-radius: 9999px; border: 3px solid #e5e7eb; }
+</style>
+
+<div class="container-fluid">
+	<div id="msg"></div>
+	<form action="" id="manage-user">
+		<input type="hidden" name="id" value="<?= isset($meta['id']) ? $meta['id'] : '' ?>">
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+			<div class="form-field">
+				<label class="form-label" for="firstname">Nombre</label>
+				<input class="form-input" type="text" name="firstname" id="firstname" value="<?php echo isset($meta['firstname']) ? $meta['firstname'] : '' ?>" required>
+			</div>
+			<div class="form-field">
+				<label class="form-label" for="middlename">Segundo Nombre</label>
+				<input class="form-input" type="text" name="middlename" id="middlename" value="<?php echo isset($meta['middlename']) ? $meta['middlename'] : '' ?>">
+			</div>
+			<div class="form-field">
+				<label class="form-label" for="lastname">Apellido</label>
+				<input class="form-input" type="text" name="lastname" id="lastname" value="<?php echo isset($meta['lastname']) ? $meta['lastname'] : '' ?>" required>
+			</div>
+			<div class="form-field">
+				<label class="form-label" for="username">Usuario</label>
+				<input class="form-input" type="text" name="username" id="username" value="<?php echo isset($meta['username']) ? $meta['username'] : '' ?>" required autocomplete="off">
 			</div>
 		</div>
-	</div>
-</div>
-<style>
-	img#cimg {
-		height: 15vh;
-		width: 15vh;
-		object-fit: cover;
-		border-radius: 100% 100%;
-	}
-</style>
-<script>
-	function displayImg(input, _this) {
-		if (input.files && input.files[0]) {
-			var reader = new FileReader();
-			reader.onload = function(e) {
-				$('#cimg').attr('src', e.target.result);
-			}
 
-			reader.readAsDataURL(input.files[0]);
-		} else {
-			$('#cimg').attr('src', "<?php echo validate_image(isset($meta['avatar']) ? $meta['avatar'] : '') ?>");
-		}
-	}
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+			<div class="form-field">
+				<label class="form-label" for="password"><?= isset($meta['id']) ? "Nueva Contraseña" : "Contraseña" ?></label>
+				<input class="form-input" type="password" name="password" id="password" value="" autocomplete="off" <?= !isset($meta['id']) ? 'required' : '' ?>>
+				<?php if (isset($meta['id'])) : ?>
+					<small><i>Deja en blanco este campo si no deseas cambiar la contraseña.</i></small>
+				<?php endif; ?>
+			</div>
+			<div class="form-field">
+				<label class="form-label" for="type">Tipo</label>
+				<select class="form-select" name="type" id="type" required>
+					<option value="1" <?php echo isset($meta['type']) && $meta['type'] == 1 ? 'selected' : '' ?>>Super Administrador</option>
+					<option value="2" <?php echo isset($meta['type']) && $meta['type'] == 2 ? 'selected' : '' ?>>Administrador</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="mt-4">
+			<label class="form-label font-bold border-b pb-2 mb-3">Accesos Permitidos</label>
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+				<?php 
+				$perms = isset($meta['permissions']) ? explode(',', $meta['permissions']) : [];
+				$modules = [
+					'sales/manage_sale' => 'POS',
+					'orders' => 'Facturas',
+					'torneos' => 'Torneos',
+					'marcador' => 'Marcador',
+					'categories' => 'Categorías',
+					'menus' => 'Productos',
+					'purchases' => 'Compras',
+					'suppliers' => 'Proveedores',
+					'reports' => 'Reporte Ventas',
+					'reports/purchases' => 'Reporte Compras',
+					'reports/general' => 'Reporte General',
+					'reportsBillarClub' => 'Reporte Club Billar',
+					'user/list' => 'Usuarios',
+					'system_info' => 'Configuración'
+				];
+				foreach($modules as $key => $label):
+				?>
+				<div class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 transition-colors">
+					<input type="checkbox" name="permissions[]" value="<?= $key ?>" id="perm_<?= str_replace(['/', ' '], '_', $key) ?>" <?= in_array($key, $perms) ? 'checked' : '' ?> class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
+					<label for="perm_<?= str_replace(['/', ' '], '_', $key) ?>" class="text-sm cursor-pointer select-none"><?= $label ?></label>
+				</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+
+		<div class="mt-2 text-xs text-gray-500 italic">
+			* El Super Administrador siempre tiene acceso total.
+		</div>
+
+	</form>
+</div>
+
+<script>
 	$('#manage-user').submit(function(e) {
 		e.preventDefault();
 		start_loader()
@@ -106,7 +121,7 @@ if (isset($_GET['id'])) {
 				if (resp == 1) {
 					location.href = './?page=user/list'
 				} else {
-					$('#msg').html('<div class="alert alert-danger">Usuario existe actualmente</div>')
+					$('#msg').html('<div class="err-msg">Usuario existe actualmente</div>')
 					end_loader()
 				}
 			}

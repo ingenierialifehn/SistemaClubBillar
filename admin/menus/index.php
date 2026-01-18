@@ -3,6 +3,7 @@
 		alert_toast("<?php echo $_settings->flashdata('success') ?>", 'success')
 	</script>
 <?php endif; ?>
+
 <style>
 	.menu-img {
 		width: 3em;
@@ -10,103 +11,318 @@
 		object-fit: cover;
 		object-position: center center;
 	}
+	
+	.status-badge {
+		padding: 0.5rem 1rem;
+		border-radius: 20px;
+		font-weight: 600;
+		font-size: 0.875rem;
+		display: inline-flex;
+		align-items: center;
+		transition: all 0.3s ease;
+	}
+	
+	.status-active {
+		background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+		color: white;
+		box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+	}
+	
+	.status-inactive {
+		background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+		color: white;
+		box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+	}
+	
+	.view-btn {
+		background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+		color: white;
+		border: none;
+		border-radius: 8px;
+		width: 36px;
+		height: 36px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		cursor: pointer;
+	}
+	
+	.view-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+	}
+	
+	.edit-btn {
+		background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+		color: white;
+		border: none;
+		border-radius: 8px;
+		width: 36px;
+		height: 36px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		cursor: pointer;
+	}
+	
+	.edit-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+	}
+	
+	.delete-btn {
+		background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+		color: white;
+		border: none;
+		border-radius: 8px;
+		width: 36px;
+		height: 36px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		cursor: pointer;
+	}
+	
+	.delete-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+	}
+	
+	.menus-table {
+		background: white;
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	}
+	
+	.menus-table thead {
+		background: linear-gradient(135deg, #0d5016 0%, #06280a 100%);
+		color: white;
+	}
+	
+	.menus-table tbody tr {
+		transition: all 0.3s ease;
+		border-bottom: 1px solid #f3f4f6;
+	}
+	
+	.menus-table tbody tr:hover {
+		background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+		transform: scale(1.01);
+		box-shadow: 0 4px 15px rgba(13, 80, 22, 0.1);
+	}
+	
+	.menus-table th {
+		padding: 1rem;
+		font-weight: 600;
+		text-align: left;
+	}
+	
+	.menus-table td {
+		padding: 1rem;
+		vertical-align: middle;
+	}
+	
+	.create-btn {
+		background: linear-gradient(135deg, #0d5016 0%, #06280a 100%);
+		color: white;
+		border: none;
+		border-radius: 12px;
+		padding: 0.75rem 1.5rem;
+		font-weight: 600;
+		transition: all 0.3s ease;
+		display: inline-flex;
+		align-items: center;
+		text-decoration: none;
+	}
+	
+	.create-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 8px 25px rgba(13, 80, 22, 0.3);
+		color: white;
+	}
+	
+	.menu-code {
+		background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+		padding: 0.25rem 0.5rem;
+		border-radius: 6px;
+		font-weight: 600;
+		color: #374151;
+		font-size: 0.875rem;
+	}
+	
+	.menu-name {
+		font-weight: 700;
+		color: #1f2937;
+	}
+	
+	.menu-category {
+		background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+		color: #92400e;
+		padding: 0.25rem 0.75rem;
+		border-radius: 12px;
+		font-size: 0.75rem;
+		font-weight: 500;
+		display: inline-block;
+	}
+	
+	.price-display {
+		background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+		border: 2px solid #0d5016;
+		border-radius: 8px;
+		padding: 0.5rem 1rem;
+		font-weight: 700;
+		color: #0d5016;
+		font-size: 1.1rem;
+	}
+	
+	.stock-display {
+		background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+		border: 2px solid #1d4ed8;
+		border-radius: 8px;
+		padding: 0.5rem 1rem;
+		font-weight: 600;
+		color: #1d4ed8;
+	}
 </style>
-<div class="card card-outline rounded-0 card-indigo">
-	<div class="card-header">
-		<h3 class="card-title">Platos Disponibles</h3>
-		<div class="card-tools">
-			<a href="javascript:void(0)" id="create_new" class="btn btn-flat btn-primary"><span class="fas fa-plus"></span> Crear Nuevo</a>
+
+<div class="space-y-6">
+	<!-- Header -->
+	<div class="bg-gradient-to-r from-billiard-green to-billiard-dark rounded-xl p-6 text-white shadow-lg">
+		<div class="flex justify-between items-center">
+			<div>
+				<h1 class="text-3xl font-bold mb-2">
+					<i class="fas fa-boxes mr-3 text-yellow-400"></i>
+					Gestión de Productos
+				</h1>
+				<p class="text-green-200">Administra todos los productos del sistema</p>
+			</div>
+			<a href="javascript:void(0)" id="create_new" class="create-btn">
+				<i class="fas fa-plus mr-2"></i>
+				Crear Nuevo
+			</a>
 		</div>
 	</div>
-	<div class="card-body">
-		<div class="container-fluid">
-			<table class="table table-hover table-striped table-bordered" id="list">
-				<colgroup>
-					<col width="5%">
-					<col width="15%">
-					<col width="20%">
-					<col width="30%">
-					<col width="10%">
-					<col width="10%">
-					<col width="10%">
-				</colgroup>
-				<thead>
-					<tr>
-						<th>#</th>
-						<th>Fecha de Creación</th>
-						<th>Menú</th>
-						<th>Descripción</th>
-						<th>Precio</th>
-						<th>Estado</th>
-						<th>Acción</th>
-					</tr>
-				</thead>
-				<tbody>
-					<?php
-					$i = 1;
-					$qry = $conn->query("SELECT m.*, c.name as `category` from `menu_list` m inner join category_list c on m.category_id = c.id where m.delete_flag = 0 order by m.`code` asc, m.`name` asc ");
-					while ($row = $qry->fetch_assoc()) :
-					?>
+
+	<!-- Menus Table -->
+	<div class="bg-white rounded-xl shadow-lg overflow-hidden">
+		<div class="p-6">
+			<div>
+				<table class="menus-table w-full" id="list">
+					<thead>
 						<tr>
-							<td class="text-center"><?php echo $i++; ?></td>
-							<td><?php echo date("Y-m-d H:i", strtotime($row['date_created'])) ?></td>
-							<td class="">
-								<div style="line-height:1em">
-									<div><?= $row['code'] ?> - <?= $row['name'] ?></div>
-									<div><small class="text-muted"><?= $row['category'] ?></small></div>
-								</div>
-							</td>
-							<td class="">
-								<p class="mb-0 truncate-1"><?= strip_tags(htmlspecialchars_decode($row['description'])) ?></p>
-							</td>
-							<td class="text-center">
-								<?php if ($row['status'] == 1) : ?>
-									<span class="badge badge-success px-3 rounded-pill">Disponible</span>
-								<?php else : ?>
-									<span class="badge badge-danger px-3 rounded-pill">Indisponible</span>
-								<?php endif; ?>
-							</td>
-							<td class="text-right"><?= format_num($row['price'], 2) ?></td>
-							<td align="center">
-								<button type="button" class="btn btn-flat p-1 btn-default btn-sm dropdown-toggle dropdown-icon" data-toggle="dropdown">
-									Acción
-									<span class="sr-only">Toggle Dropdown</span>
-								</button>
-								<div class="dropdown-menu" role="menu">
-									<a class="dropdown-item view-data" href="javascript:void(0)" data-id="<?php echo $row['id'] ?>"><span class="fa fa-eye text-dark"></span> Ver</a>
-									<div class="dropdown-divider"></div>
-									<a class="dropdown-item edit-data" href="javascript:void(0)" data-id="<?php echo $row['id'] ?>"><span class="fa fa-edit text-primary"></span> Editar</a>
-									<div class="dropdown-divider"></div>
-									<a class="dropdown-item delete_data" href="javascript:void(0)" data-id="<?php echo $row['id'] ?>"><span class="fa fa-trash text-danger"></span> Eliminar</a>
-								</div>
-							</td>
+							<th class="text-center">#</th>
+							<th>Fecha Creación</th>
+							<th>Producto</th>
+							<th>Descripción</th>
+							<th class="text-right">Precio</th>
+							<th class="text-right">Stock</th>
+							<th class="text-center">Estado</th>
+							<th class="text-center">Acciones</th>
 						</tr>
-					<?php endwhile; ?>
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						<?php
+						$i = 1;
+						$qry = $conn->query("SELECT m.*, c.name as `category` from `menu_list` m inner join category_list c on m.category_id = c.id where m.delete_flag = 0 order by m.`code` asc, m.`name` asc ");
+						while ($row = $qry->fetch_assoc()) :
+						?>
+							<tr>
+								<td class="text-center font-semibold text-gray-600"><?php echo $i++; ?></td>
+								<td>
+									<div class="flex items-center space-x-2">
+										<i class="fas fa-calendar text-billiard-green"></i>
+										<span class="text-gray-700"><?php echo (!empty($row['date_created'])) ? date("Y-m-d H:i", strtotime($row['date_created'])) : "N/A" ?></span>
+									</div>
+								</td>
+								<td>
+									<div class="space-y-1">
+										<div class="flex items-center space-x-2">
+											<span class="menu-name"><?= $row['name'] ?></span>
+										</div>
+										<div>
+											<span class="menu-category">
+												<i class="fas fa-layer-group mr-1"></i>
+												<?= $row['category'] ?>
+											</span>
+										</div>
+									</div>
+								</td>
+								<td>
+									<div class="flex items-start space-x-2">
+										<i class="fas fa-align-left text-blue-500 mt-1"></i>
+										<p class="text-gray-600 max-w-xs truncate"><?= strip_tags(htmlspecialchars_decode($row['description'] ?? '')) ?></p>
+									</div>
+								</td>
+								<td class="text-right">
+									<span class="font-bold text-gray-800">L. <?= number_format($row['price'], 2) ?></span>
+								</td>
+								<td class="text-right">
+									<span class="font-semibold text-gray-700"><?= $row['stock'] ?></span>
+								</td>
+								<td class="text-center">
+									<?php if ($row['status'] == 1) : ?>
+										<span class="status-badge status-active">
+											<i class="fas fa-check-circle mr-2"></i>
+											Disponible
+										</span>
+									<?php else : ?>
+										<span class="status-badge status-inactive">
+											<i class="fas fa-times-circle mr-2"></i>
+											Indisponible
+										</span>
+									<?php endif; ?>
+								</td>
+								<td class="text-center">
+									<div class="flex items-center justify-center space-x-2">
+										<button type="button" class="view-btn view-data" data-id="<?php echo $row['id'] ?>" title="Ver">
+											<i class="fas fa-eye"></i>
+										</button>
+										<button type="button" class="edit-btn edit-data" data-id="<?php echo $row['id'] ?>" title="Editar">
+											<i class="fas fa-edit"></i>
+										</button>
+										<button type="button" class="delete-btn delete_data" data-id="<?php echo $row['id'] ?>" title="Eliminar">
+											<i class="fas fa-trash"></i>
+										</button>
+									</div>
+								</td>
+							</tr>
+						<?php endwhile; ?>
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</div>
 </div>
+
 <script>
 	$(document).ready(function() {
 		$('.delete_data').click(function() {
 			_conf("¿Deseas eliminar este menú de forma permanente?", "delete_menu", [$(this).attr('data-id')])
 		})
 		$('#create_new').click(function() {
-			uni_modal("<i class='far fa-plus-square'></i> Agregar nuevo menú ", "menus/manage_menu.php")
+			uni_modal("<i class='far fa-plus-square'></i> Agregar nuevo producto ", "menus/manage_menu.php", "modal-xl")
 		})
 		$('.edit-data').click(function() {
-			uni_modal("<i class='fa fa-edit'></i> Agregar nuevo menú ", "menus/manage_menu.php?id=" + $(this).attr('data-id'))
+			uni_modal("<i class='fa fa-edit'></i> Editar producto ", "menus/manage_menu.php?id=" + $(this).attr('data-id'), "modal-xl")
 		})
 		$('.view-data').click(function() {
-			uni_modal("<i class='fa fa-th-list'></i> Información Menú ", "menus/view_menu.php?id=" + $(this).attr('data-id'))
+			uni_modal("<i class='fa fa-th-list'></i> Información Producto ", "menus/view_menu.php?id=" + $(this).attr('data-id'), "modal-xl")
 		})
-		$('.table').dataTable({
+		$('#list').DataTable({
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
 			columnDefs: [{
 				orderable: false,
-				targets: [6]
+				targets: [7]
 			}],
-			order: [0, 'asc']
+			order: [0, 'asc'],
+            paging: false,
+            info: false,
+            responsive: true
 		});
 		$('.dataTable td,.dataTable th').addClass('py-1 px-2 align-middle')
 	})

@@ -252,6 +252,21 @@ switch ($action) {
 	case 'update_settings':
 		echo $sysset->update_settings_info();
 		break;
+	case 'create_backup':
+		require_once('Backup.php');
+		$backup = new Backup();
+		echo json_encode($backup->generate_backup(true));
+		break;
+	case 'delete_backup':
+		require_once('Backup.php');
+		$backup = new Backup();
+		echo json_encode($backup->delete_backup($_POST['filename']));
+		break;
+	case 'list_backups':
+		require_once('Backup.php');
+		$backup = new Backup();
+		echo json_encode($backup->list_backups());
+		break;
 	default:
 		// echo $sysset->index();
 		break;

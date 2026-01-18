@@ -68,12 +68,18 @@
 		$('.delete_data').click(function() {
 			_conf("Are you sure to delete this enroll permanently?", "delete_enroll", [$(this).attr('data-id')])
 		})
-		$('.table').dataTable({
+		$('#list').DataTable({
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
 			columnDefs: [{
 				orderable: false,
 				targets: [5]
 			}],
-			order: [0, 'asc']
+			order: [0, 'asc'],
+            paging: false,
+            info: false,
+            responsive: true
 		});
 		$('.dataTable td,.dataTable th').addClass('py-1 px-2 align-middle')
 	})

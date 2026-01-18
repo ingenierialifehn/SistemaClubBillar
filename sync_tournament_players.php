@@ -1,0 +1,81 @@
+<?php
+require_once('initialize.php');
+require_once('classes/DBConnection.php');
+$db = new DBConnection();
+$conn = $db->conn;
+
+// Limpiar tabla de jugadores en el servidor para evitar duplicados
+$conn->query('SET FOREIGN_KEY_CHECKS = 0');
+$conn->query('TRUNCATE TABLE `tournament_players`');
+$conn->query('SET FOREIGN_KEY_CHECKS = 1');
+
+echo 'Tabla de jugadores vaciada correctamente.<br>';
+
+// Insertar Jugadores
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('1', 'Fernando Cáceres (Puchito)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:52:36')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('2', 'Alejandro Lagos', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:52:53')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('3', 'Marlon Perdomo (Nube)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:53:12')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('4', 'Alexis Castillo', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:53:27')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('5', 'Jonathan Rodriguez', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:53:45')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('6', 'Eduardo Rodriguez (Nano)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:54:28')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('7', 'Carlos David', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:54:42')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('8', 'Humberto Flores (Beto)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:55:54')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('9', 'Carlos (Tito Piola)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:57:13')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('10', 'Ojer (Bere)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:57:30')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('11', 'Santigo Zelaya (Chago)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:57:47')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('12', 'Ramon Rivera (Moncho)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:58:17')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('13', 'Ramon Fajardo (Moncho)', 'Comayagua', 'Billares Quincho', '2025-12-25 18:58:53')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('14', 'Joaquin Rosales (Quincho)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 18:59:17')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('15', 'Omar Nuñez (El Zurdo)', 'Lamaní, Comayagua', 'Billares La Mani', '2025-12-25 19:00:13')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('16', 'Angel Orellana (Liro)', 'Comayagua', 'Billares Karina', '2025-12-25 19:00:56')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('17', 'Victor (Chito)', 'Comayagua', 'Billares Karina', '2025-12-25 19:01:31')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('18', 'Alex Núñez (El Raza)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:03:10')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('19', 'Allan (Sayayin)', 'Comayagua', 'Billares Quincho', '2025-12-25 19:03:40')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('20', 'Yovany (Chelelo)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:06:21')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('21', 'Marlon Cerrato (Chino Nen)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:06:40')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('22', 'Claudio Rivera (Cacho)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:07:05')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('23', 'Emilio Torres (Milo)', 'La Paz', 'Billares El Candil', '2025-12-25 19:07:41')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('24', 'Fernando Martinez (Nando)', 'La Villa de San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:08:13')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('25', 'Fredy Morales (Fredy Viejo)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:08:47')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('26', 'Fredy (El Enano)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:09:03')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('27', 'Horlando Mejia (Chaparro)', 'Comayagua', 'Billares Quincho', '2025-12-25 19:09:29')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('28', 'Jochito ', 'La Villa de San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:10:19')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('29', 'Joche (Mandados)', 'Comayagua', 'Billares Quincho', '2025-12-25 19:10:48')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('30', 'Junior Gonzales (Mary)', 'Danli', 'Billares Danli', '2025-12-25 19:11:23')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('31', 'Brayan Gonzales', 'Danli', 'Billares Danli', '2025-12-25 19:11:41')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('32', 'Enrique Hernandez (El Diablo)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:12:25')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('33', 'Fabricio (Diablo)', 'La Villa de San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:12:58')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('34', 'Viera', 'La Villa de San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:13:18')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('35', 'Mario Suazo', 'La Villa de San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:13:30')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('36', 'Victor (Lacho)', 'Comayagua', 'Billares Quincho', '2025-12-25 19:13:54')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('37', 'Enrique Maldonado (Don Quique)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:14:42')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('38', 'Luis Orellana', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:15:04')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('39', 'Nicolas Pineda', 'Santa Barbara', 'Billares Santa Barbara', '2025-12-25 19:15:56')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('40', 'Carlos Pineda (El Doctor)', 'Santa Barbara', 'Billares Santa Barbara', '2025-12-25 19:16:21')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('41', 'Uriel Hernandez (Patepluma)', 'Tegucigalpa', 'Billares Tegus', '2025-12-25 19:16:46')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('42', 'Elmer Sabillon', 'Santa Barbara', 'Billares Santa Barbara', '2025-12-25 19:17:27')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('43', 'Rubén Dario', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:18:04')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('44', 'Walter Bonilla (El Elemento)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:18:43')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('45', 'Mario (Maquina)', 'Tegucigalpa', 'Billares Tegus', '2025-12-25 19:20:41')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('46', 'El Wirro', 'Choloma', 'Billares Choloma', '2025-12-25 19:21:00')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('47', 'Chekelo', 'Villa De San Antonio, Comayagua', 'Billares Molle', '2025-12-25 19:21:36')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('48', 'Piru Ramos', 'La Villa De San Antonio', 'Billares Molle', '2025-12-25 19:23:12')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('49', 'Monchito ', 'Comayagua', 'Billares Karina', '2025-12-25 19:23:39')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('50', 'Denys (Chinio)', 'Comayagua', 'Club de Billar La Republica', '2025-12-25 19:24:26')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('51', 'Junior (Yupi)', 'Flores, Comayagua', 'Billares Los Pipos', '2025-12-25 19:25:17')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('52', 'Emerson Amador (Mecho)', 'Flores, Comayagua', 'Billares Los Pipos', '2025-12-25 19:25:40')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('53', 'Mingo', 'Flores, Comayagua', 'Billares Los Pipos', '2025-12-25 19:26:01')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('54', 'Adalid Matute', 'Comayagua', 'Billares Quincho', '2026-01-18 13:04:30')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('55', 'Luis Soto', 'Flores, Comayagua', 'Billares Los Pipos', '2026-01-18 13:05:10')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('56', 'Kervin Castillo', 'Comayagua', 'Club de Billar La Republica', '2026-01-18 13:05:31')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('57', 'Alex Morter', 'Siguatepeque', 'Billar Siguatepeque', '2026-01-18 13:05:58')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('58', 'Carlos Rivera', 'Siguatepeque', 'Billares Siguatepeque', '2026-01-18 13:06:16')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('59', 'Mayker Flores', 'Comayagua', 'Billares Karina', '2026-01-18 13:06:49')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('60', 'Heber Arriaga', 'Siguatepeque', 'Billares Siguatepeque', '2026-01-18 13:07:31')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('61', 'Joel Avila', 'Comayagua', 'Billares Quincho', '2026-01-18 13:08:12')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('62', 'Uriel Manzanares', 'La Villa de San Antonio', 'Billares Molle', '2026-01-18 13:10:58')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('63', 'Joel Avila', 'Flores, Comayagua', 'Billares Los Pipos', '2026-01-18 13:11:24')");
+$conn->query("INSERT INTO `tournament_players` (`id`, `name`, `department`, `club`, `date_created`) VALUES ('64', 'Carlos Martínez', 'Villa de San Antonio', 'Billares Molle', '2026-01-18 13:12:02')");
+echo 'Jugadores sincronizados: 64<br>';
+echo '<strong>Sincronización de jugadores completada con éxito.</strong>';
+?>

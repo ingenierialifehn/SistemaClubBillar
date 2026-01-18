@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # Base de datos (MariaDB)
+  db:
+    image: mariadb:latest
+    container_name: biliar_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: billares_inventario
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+    ports:
+      - "3388:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Inicialización automática con el SQL del proyecto
+      - ./billares_inventario.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Aplicación PHP (Apache)
+  app:
+    build: .
+    container_name: biliar_app
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_NAME=billares_inventario
+      - DB_USER=root
+      - DB_PASS=root
+    depends_on:
+      - db
+
+  # Herramienta de gestión de base de datos
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: biliar_pma
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_ARBITRARY=1
+      - PMA_HOST=db
+      - PMA_USER=root
+      - PMA_PASSWORD=root
+    depends_on:
+      - db
+
+volumes:
+  db_data:

@@ -1,4 +1,14 @@
 <?php require_once('../config.php'); ?>
+<?php 
+$page = isset($_GET['page']) ? $_GET['page'] : 'home'; 
+if($page == 'marcador/broadcast'){
+    include 'marcador/broadcast.php';
+    exit;
+}
+require_once('../classes/Backup.php');
+$backup_class = new Backup();
+$backup_class->check_auto_backup();
+?>
 <!DOCTYPE html>
 <html lang="en" class="" style="height: auto;">
 <?php require_once('inc/header.php') ?>
@@ -12,13 +22,12 @@
         alert_toast("<?php echo $_settings->flashdata('success') ?>", 'success')
       </script>
     <?php endif; ?>
-    <?php $page = isset($_GET['page']) ? $_GET['page'] : 'home';  ?>
     <!-- Content Wrapper. Contains page content -->
-    <div class="content-wrapper  pt-3" style="min-height: 567.854px;">
+    <div class="content-wrapper <?php echo $page == 'marcador/broadcast' ? 'm-0 p-0 border-0' : 'pt-3' ?>" style="min-height: 100vh;">
 
       <!-- Main content -->
-      <section class="content  text-dark">
-        <div class="container-fluid">
+      <section class="content <?php echo $page == 'marcador/broadcast' ? 'p-0 text-dark' : 'text-dark' ?>">
+        <div class="container-fluid <?php echo $page == 'marcador/broadcast' ? 'p-0' : '' ?>">
           <?php
           if (!file_exists($page . ".php") && !is_dir($page)) {
             include '404.html';

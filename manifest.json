@@ -1,0 +1,17 @@
+{
+    "name": "Billiard Club System",
+    "short_name": "BilliardClub",
+    "description": "Sistema de Gestión para Club de Billar",
+    "start_url": "./admin/index.php",
+    "display": "standalone",
+    "background_color": "#06280a",
+    "theme_color": "#0d5016",
+    "icons": [
+        {
+            "src": "assets/img/pwa-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
